@@ -1,0 +1,1597 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage[hmargin=27mm,top=23mm,bottom=25mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,fontspec,unicode-math,microtype,needspace,etoolbox}
+\usepackage{tikz}
+\usepackage[hidelinks,unicode]{hyperref}
+\setmainfont{Times New Roman}
+\setmathfont{texgyretermes-math.otf}
+\hypersetup{pdftitle={The sharp asymptotic rank exponent of tight tensors},pdfauthor={Zirun Nie},pdflang={en}}
+\setlength{\emergencystretch}{2em}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\numberwithin{equation}{section}
+\setlength{\parskip}{6bp}
+\setlength{\parindent}{1.15em}
+\raggedbottom
+\widowpenalty=8000
+\clubpenalty=8000
+\AtBeginDocument{\fontsize{12bp}{19bp}\selectfont}
+\pretocmd{\section}{\Needspace{8\baselineskip}}{}{}
+\pretocmd{\subsection}{\Needspace{5\baselineskip}}{}{}
+\newcommand{\R}{\widetilde{\mathrm R}}
+\newcommand{\Q}{\widetilde{\mathrm Q}}
+\newcommand{\RR}{\mathbb R}
+\newcommand{\ZZ}{\mathbb Z}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\diag}{\Delta}
+\newcommand{\tet}{\boxtimes}
+\newcommand{\pow}[2]{{#1}^{\tet #2}}
+\newcommand{\ii}[1]{\{0,\ldots,#1-1\}}
+\newcommand{\CAT}{\mathrm{CAT}(0)}
+\newcommand{\ee}{\mathbf e}
+\newcommand{\hexref}[1]{\href{https://hexagonmath.org/#1}{Hexagon #1}}
+\newcommand{\arxref}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+\begin{document}
+\begin{center}
+{\fontsize{18bp}{22bp}\selectfont\bfseries
+The sharp asymptotic rank exponent of tight tensors\par}
+\vspace{6pt}{\large Zirun Nie\par}
+{\small Qiuzhen College, Tsinghua University\par}
+\vspace{3pt}Version 1.0, 29 December 2026
+\end{center}
+
+\noindent\textbf{Abstract.}
+We prove that the sharp asymptotic rank exponent for Strassen's
+tight three-tensors is \(2/\sqrt3\) over every field, equal to the
+unrestricted exponent. Matrix multiplication gives \(9/8\).
+A single explicit sequence of symmetric binary tensors attains the
+sharp exponent and has full asymptotic subrank. More generally, for
+every spectral evaluation on a Euclidean triangle the same sequence
+attains the unrestricted exponent of that evaluation, the sum of
+distances to a geometric median divided by the half-perimeter.
+We impose the constraint \(a+i=j\) on a tensor with one auxiliary
+index. Interpolation separates a wire and a shared label, and a
+perimeter identity recovers the full cost of three independent indices.
+A tangent cone argument handles auxiliary sites outside the plane,
+including when the nearest point on the triangle is a vertex.
+For tensors obtained by assigning coefficients to independent
+hyperedge labels we compute the planar exponent by projecting
+the auxiliary site. For matrix multiplication support it is
+halfway between one and the unrestricted planar exponent.
+On a single largest
+tight support in odd dimension, changing coefficients from ones to
+independent random signs up to symmetry gives the largest possible
+limiting exponent gap with high probability in characteristic
+different from two. Over a commutative ring the corresponding
+dichotomy for two coefficients is governed by nilpotence of
+their difference.
+
+\section{The extremal problem for tight tensors}
+
+In his contribution to the First European Congress of Mathematics
+in Paris, Strassen \cite[Conjecture 5.3]{Str94} proposed that support
+functionals exhaust the asymptotic spectrum on sets of tight tensor
+classes. One consequence would have been that every concise tight
+three-tensor of side \(n\) over \(\mathbb C\) has asymptotic rank
+\(n\). Conner, Gesmundo, Landsberg, Ventura and Wang
+\cite[Conjecture 1.4]{CGLVW} state this prediction explicitly.
+Kaski and Michałek \cite[Conjecture 1]{KM} formulate it in terms
+of the worst exponent at each side length.
+
+OpenAI's result on matrix multiplication \cite[Corollary 1.2]{MM}
+already disproves this prediction. The tensor for multiplying two
+\(r\times r\) matrices is tight, has side \(n=r^2\), and has
+asymptotic rank \(r^{9/4}=n^{9/8}\). We determine the largest
+limiting exponent in the class. It equals the unrestricted exponent
+even under full permutation symmetry and with binary coefficients.
+
+Let \(K\) be a field. The rank \(\mathrm R_K(T)\) of a tensor is the
+least number of simple tensors summing to \(T\). A restriction applies
+a linear map in each factor. The subrank \(\mathrm Q_K(T)\) is the
+largest size of a diagonal tensor obtainable by restriction. The product
+\(\tet\) groups corresponding factors of a tensor product. Write
+\[
+ \R_K(T)=\lim_{h\to\infty}\mathrm R_K(\pow{T}{h})^{1/h},
+ \qquad
+ \Q_K(T)=\lim_{h\to\infty}\mathrm Q_K(\pow{T}{h})^{1/h}.
+\]
+Submultiplicativity and supermultiplicativity, respectively, give
+these limits. A tensor in \((K^n)^{\otimes 3}\) is \emph{concise}
+if each of the three matrix flattenings has rank \(n\). It is
+\emph{tight} if in some bases there are injective integer labels
+\(\alpha,\beta,\gamma\) such that
+\[
+  T_{ijk}\ne 0\quad\Longrightarrow\quad
+  \alpha(i)+\beta(j)+\gamma(k)=0.
+\]
+A tensor is \emph{symmetric} here if permutations of its three indices
+preserve its entries. We use ordinary tensor rank throughout.
+All logarithms are to base two unless a base is indicated.
+
+\begin{theorem}\label{thm:main}
+Put \(\rho=2/\sqrt3\). For every field \(K\),
+\[
+ \lim_{n\to\infty}\ \sup_{\substack{T\in(K^n)^{\otimes 3}\\
+                        T\ \mathrm{concise,\ tight}}}
+                    \log_n\R_K(T)=\rho.
+\]
+There is a single sequence \(B_n\) of symmetric, tight, binary
+tensors, independent of \(K\), such that for all sufficiently large \(n\)
+\[
+ \Q_K(B_n)=n,\qquad
+ \R_K(B_n)=n^{\rho-o(1)}
+\]
+uniformly over all fields. Each entry can be computed in time polynomial
+in \(\log n\). If \(n=2m+1\), we may take the index set to be
+\(I_m=\{-m,\ldots,m\}\) and the support to lie in
+\[
+ \Lambda_m=\{(i,j,k)\in I_m^3:i+j+k=0\}.
+\]
+\end{theorem}
+
+\begin{theorem}\label{thm:signs}
+Let \(n=2m+1\) and \(J_m=\mathbf 1_{\Lambda_m}\).
+Then \(n\le\R_K(J_m)\le 2n-1\). Given any \(\lambda\in K\setminus
+\{0,1\}\), put
+\[
+ P_m=J_m+(\lambda-1)B_n.
+\]
+The tensors \(P_m\) and \(J_m\) have the same support and full
+asymptotic subrank, and \(\R_K(P_m)=n^{\rho-o(1)}\).
+Let \(Y\) be supported on \(\Lambda_m\), with an independent fair
+choice from \(\{1,\lambda\}\) for each orbit under permutations of
+the three coordinates. The same asymptotic rank exponent holds for
+\(Y\), and also for the analogous choice from \(\{0,1\}\) over
+every field. More precisely, there is a sequence \(\eta_n\to0\)
+such that for every field and each allowed alphabet,
+\[
+ \Pr\{\R_K(Y)<n^{\rho-\eta_n}\}
+       \le \exp\bigl(-n^{2\rho-2-\eta_n}\bigr)
+\]
+for all sufficiently large odd \(n\).
+\end{theorem}
+
+The set \(\Lambda_m\) has size \(3m^2+3m+1=\lceil 3n^2/4\rceil\),
+the maximum size of a tight support \cite[Theorem 1.10]{CGLVW}.
+Choosing \(\lambda=-1\) gives signs when the characteristic is
+different from two. The exponent gap \(\rho-1\) on this one support
+is the largest possible in the limit for concise tensors of the same side.
+Indeed a flattening gives the lower exponent one, and Alman, Conner,
+Michałek and Vassilevska Williams \cite[Theorem 1.1]{ACMV} give
+\begin{equation}\label{eq:upper}
+ \R_K(T)\le n^\rho\qquad (T\in(K^n)^{\otimes 3}).
+\end{equation}
+Yan and Gan \cite[Theorem 1.1]{YG} give the corresponding upper bound
+as part of their general formula. Theorem~\ref{thm:main} also gives
+the sharp limiting exponent for the oblique and free classes of
+\cite[Questions 1.5 and 1.6]{CGLVW}, since both contain the tight class.
+
+\subsection{The addition constraint and earlier constructions}
+Kaski and Michałek \cite[Theorems 4 and 5]{KM} construct binary
+sequences capturing the worst exponent on a prescribed support
+and in the tight class at fixed dimension. Alman, Conner, Michałek
+and Vassilevska Williams \cite[Corollary 8.1]{ACMV} obtain concise
+symmetric binary tensors approaching \(\rho\) without a tightness
+condition. Yan and Gan \cite[Lemmas 4.2 and 4.3]{YG} obtain
+unrestricted binary tensors that work uniformly over fields and
+planar configurations. We prove that one can impose the integer
+addition relation and retain the full exponent at every planar
+evaluation. Theorem~\ref{thm:planarcap} states this stronger
+conclusion.
+
+The unrestricted lower bound of Alman, Michałek and Vassilevska
+Williams \cite{AMV} uses three independent indices \(a,i,j\)
+at the vertices of an equilateral triangle. A fourth site holds
+\((a,i,j)\). Contracting there allows arbitrary coefficients on the
+three indices. The geometric lower bound is obtained by minimizing
+the cost of connecting the fourth site to the vertices.
+
+To enforce tightness in our construction we require \(j=a+i\). This removes a whole index
+from the fourth site. Replacing arbitrary coefficients by ones would
+leave ordinary polynomial multiplication, which has linear rank over
+an infinite field. Our argument retains the fourth site and bounds
+the price of the constrained tensor before choosing coefficients.
+Its price can be estimated by first separating a label on a line
+from a second label on a triangle. An identity for the perimeters
+of two smaller triangles then gives the full leading cost.
+The extension theorem places the fourth index in a space that may
+branch away from the plane. Section~\ref{sec:cone} shows why
+the leading cost remains unchanged. Section~\ref{sec:hyper}
+computes the corresponding planar optima on hypergraph supports
+and compares the addition table with matrix multiplication.
+
+\section{Spectral prices and contraction of a prescribed tensor}
+
+We specify the results on spectral geometry used below. A spectral
+point \(F\) on a finite set of at least two parties is a nonnegative invariant
+of tensors that is monotone under restriction, additive on direct
+sums, multiplicative on \(\tet\), and normalized to one on a nonzero
+simple tensor and zero on the zero tensor. A direct sum uses separate
+blocks at \emph{every} party. Thus \(F(T+U)\le F(T)+F(U)\), by
+identifying corresponding blocks. A rank decomposition and
+multiplicativity give \(F(T)\le\R_K(T)\).
+
+A placement assigns tensor indices to sites, grouping indices at
+the same site. A spectral space assigns a logarithmic price \(H\)
+to each nonzero placed tensor. On a finite site set \(E\) with
+positive diameter it has the form
+\[
+ H(T)=\delta(E)\log F_E(T),\qquad
+ \delta(E)=H(\diag_E(2)),
+\]
+where \(\diag_E(s)\) shares one common label of size \(s\) across
+the sites in \(E\). The assignment is consistent under the insertion
+of trivial factors. At one site every nonzero tensor has price zero.
+The price of a shared label of size \(s\) on \(E\) is
+\(\delta(E)\log s\). For two sites \(x,y\), write \(E_{xy}(s)\)
+for this tensor and \(d(x,y)=\delta(\{x,y\})\) for their distance.
+Products add prices. Transporting an index of size \(s\) from \(x\)
+to \(y\) changes the price by at most \(d(x,y)\log s\), by supplying
+one such wire and contracting.
+
+We use the following theorems from OpenAI \cite{Geo}.
+\begin{itemize}
+\item Every field admits a spectral Euclidean plane. On every Euclidean
+plane in a spectral space, \(\delta(E)\) is half the perimeter of the
+convex hull, with the length convention for a segment
+\cite[Theorems 1.2 and 5.3]{Geo}.
+\item If a label of size \(s\) is already shared on \(E\), appending
+copies at more sites to give \(E'\supset E\) increases the price
+by at most
+\begin{equation}\label{eq:copy}
+  (\delta(E')-\delta(E))\log s.
+\end{equation}
+This follows by iterating \cite[Proposition 5.2]{Geo}. Other labels
+may be correlated with the one being copied.
+\item Every spectral space embeds, preserving prices, into a complete
+geodesic \(\CAT\) spectral space. Prices are jointly convex under
+simultaneous geodesic interpolation of the sites
+\cite[Corollary 3.4 and Theorem 4.3]{Geo}.
+\end{itemize}
+The tangent cone version will be stated in Section~\ref{sec:cone}.
+
+\subsection{The exponent at each planar evaluation}
+Place three indices at \(\mathbf x=(x_1,x_2,x_3)\) in any spectral
+Euclidean plane, with at least two distinct sites. Write
+\[
+ \delta_{\mathbf x}=\tfrac12\sum_{i<j}|x_i-x_j|,\qquad
+ L(\mathbf x)=\min_{z\in\RR^2}\sum_{i=1}^3|x_i-z|,\qquad
+ \kappa(\mathbf x)=\frac{L(\mathbf x)}{\delta_{\mathbf x}}.
+\]
+The minimum exists by continuity and growth at infinity. We call
+a minimizer a geometric median. The normalized spectral point is
+\[
+ F_{\mathbf x}(T)=2^{H(T;\mathbf x)/\delta_{\mathbf x}}
+ \quad(T\ne0),\qquad F_{\mathbf x}(0)=0.
+\]
+If two sites coincide, grouping their indices still gives a spectral
+point on the original three factors. In a direct sum the additional
+mixed blocks introduced by grouping are zero and can be projected
+away \cite[Section 2.2]{Geo}.
+
+For \(d\ge2\), let \([d]_0=\ii{d}\), and write \(\mathcal B_d\)
+for the binary arrays on \([d]_0^3\) supported on \(i+j=k\).
+For unrestricted tensors the maximum exponent at a spectral point
+is given by a geometric median problem
+\cite[Theorem 3.1]{Geo}, \cite[Theorem 3.23]{Zhou}.
+Our assertion is that both the support and the coefficients can
+be restricted at no cost in the exponent.
+
+\begin{theorem}\label{thm:planarcap}
+For every field and every ordered triple as above,
+\begin{align*}
+ \sup_{d\ge2}\ \max_{0\ne T\in\mathcal B_d}\log_d F_{\mathbf x}(T)
+ &=\sup_{d\ge2}\ \sup_{0\ne T\in(K^d)^{\otimes 3}}
+           \log_d F_{\mathbf x}(T)\\
+ &=\kappa(\mathbf x).
+\end{align*}
+The tensors \(B_n\) of Theorem~\ref{thm:main} satisfy
+\[
+  \log_n F_{\mathbf x}(B_n)=\kappa(\mathbf x)+o(1)
+\]
+uniformly over all fields, all spectral Euclidean planes and all
+such triples.
+\end{theorem}
+
+The upper bound has a short proof. Supply three wires of size \(d\)
+from a geometric median to the three sites and contract the
+indices at the median against the coefficient array of \(T\).
+This gives
+\begin{equation}\label{eq:upperplane}
+  H(T;\mathbf x)\le L(\mathbf x)\log d .
+\end{equation}
+For a unit circumradius equilateral triangle the center minimizes
+the sum of distances by symmetry and convexity. Thus \(L=3\) and
+\(\delta_{\mathbf x}=3\sqrt3/2\), giving \(\kappa=\rho\).
+The triangle inequality gives \(\kappa\ge1\). Averaging the costs
+at the three vertices gives \(\kappa\le4/3\), which suffices for
+the uniform estimates below. The sharp upper bound
+\(\kappa\le\rho\) also follows from the theorem and \eqref{eq:upper}.
+
+\subsection{An extension for a prescribed contraction space}
+OpenAI's price extension theorem \cite[Theorem 5.1]{MM} applies to
+a prescribed tensor, including tensors with correlations among the
+indices carried by the new site. We record the passage from finitely
+many old sites to an entire plane.
+
+\begin{lemma}\label{lem:extension}
+Fix a spectral space \(X\) and a nonzero tensor \(S\) with indices
+on a finite set of sites in \(X\) and one additional index.
+Let \(S^h[\xi]\) be the contraction of this last index in
+\(\pow{S}{h}\) by any covector \(\xi\) on its entire \(h\)-fold
+power. Define
+\[
+ g=\sup_{h\ge1,\ \xi:\ S^h[\xi]\ne0}\frac{H(S^h[\xi])}{h}.
+\]
+Suppose a wire of some size \(s>1\) between the new index and a
+fixed old site is a restriction of \(S\). There is a complete
+geodesic \(\CAT\) spectral extension of \(X\) with a site \(p\)
+for the new index satisfying \(H(S;p)=g\).
+\end{lemma}
+
+\begin{proof}
+First take a finite set \(E\) of old sites containing all marked
+sites and having positive diameter. With \(F_E\) as above,
+\[
+ \frac{g}{\delta(E)}
+   =\sup_{h,\xi}\frac1h\log F_E(S^h[\xi]).
+\]
+Here and below we omit zero contractions. This is the assisted
+price of \cite[Definitions 3.12 and 3.13]{Zhou} with one new
+party. By \cite[Theorem 5.1]{MM}, restated for ordinary fields in
+\cite[Theorem 3.14]{Zhou}, it equals the minimum of
+\(\log \widehat F(S)\) over spectral points \(\widehat F\)
+on the enlarged list satisfying
+\(\widehat F(T\otimes 1)=F_E(T)\) for every old tensor \(T\).
+Indeed one takes the trivial valuation in \cite{MM}, so all linear
+maps are allowed. Converting the natural logarithms there to base
+two rescales both sides equally. This result applies directly to
+\(S\) with all its correlations. Restoring the scale \(\delta(E)\)
+preserves the old prices and attains \(g\). Appendix~\ref{sec:finite}
+gives the finite argument for this case. While a product of independent
+wires would fall under \cite[Theorem 3.1]{Geo}, the tensor used here
+requires the extension for a prescribed contraction space.
+
+Apply this result on each finite set containing the marked sites and
+two distinct old points. The number \(g\) is the same for all these
+sets, since the prices of contractions are unchanged by inserting
+trivial indices. The assumed wire bounds \(d(p,x)\) by \(g/\log s\) for its
+old endpoint \(x\). Hence the new site has bounded distance from
+each fixed old site. Take a limit over finite sets along an ultrafilter
+containing every tail. The prices of each fixed tensor are bounded
+by transport. On each finite set of positive limiting diameter the
+diagonal scale is bounded below by the diameter and above by a
+spanning tree length, so the normalized spectral identities pass
+to the limit \cite[Sections 2.2 and 2.3]{Geo}. Identify sites at
+zero distance and apply \cite[Corollary 3.4 and Theorem 4.3]{Geo}. The case of a single old site follows by placing
+the new index there.
+\end{proof}
+
+\section{The addition constraint in a Euclidean plane}\label{sec:plane}
+
+For \(q\ge 2\) let the four-index tensor
+\begin{equation}\label{eq:S}
+ S_q=\sum_{0\le a,i<q}
+   \ee_a\otimes\ee_i\otimes\ee_{a+i}\otimes\ee_{a,i}
+\end{equation}
+have dimensions \(q,q,2q-1,q^2\), respectively. Write
+\(H_q(A,B,C;p)\) for its price in the indicated order. Contraction
+of the last index gives every possible array supported on \(a+i=j\).
+We first pass from one alphabet size to arbitrary powers. This
+will give a bound for every \(q\) from a limiting calculation.
+
+\begin{lemma}\label{lem:rate}
+At each fixed placement we have the limit formula
+\[
+ \mathcal H(A,B,C;p):=\lim_{q\to\infty}\frac{H_q(A,B,C;p)}{\log q}
+             =\inf_{q\ge2}\frac{H_q(A,B,C;p)}{\log q}.
+\]
+It is continuous in all four positions and jointly convex along
+geodesics. It satisfies
+\begin{equation}\label{eq:threewires}
+ \mathcal H(A,B,C;p)\le d(A,p)+d(B,p)+d(C,p).
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+We have restrictions over the prime field
+\[
+   S_Q\ \preceq\ S_{q^h}\ \preceq\ \pow{S_q}{h}
+                \qquad (2\le Q\le q^h),
+\]
+where the tensor on the left of each sign is obtained from the one
+on the right. For the second restriction read words by
+\(w(\mathbf a)=\sum_{j=0}^{h-1}q^ja_j\). Apply this rule to
+the first three indices and read both words at the fourth site.
+The third word may have digits exceeding \(q-1\), but its integer
+value is at most \(2q^h-2\) and
+\[
+   w(\mathbf a+\mathbf i)=w(\mathbf a)+w(\mathbf i).
+\]
+Several third-index vectors may map to the same vector. Each pair
+of the first two integers still occurs exactly once, so no
+multiplicity enters the output. For the first restriction truncate
+the two inputs to \([Q]_0\) and discard unused coordinates.
+
+Fix \(q\) and take \(h=\lceil\log_q Q\rceil\). Then
+\(H_Q\le hH_q\), so the limsup of \(H_Q/\log Q\) is at most
+\(H_q/\log q\) for every \(q\). This proves the limit formula.
+Transport gives Lipschitz constants \(1,1,1,2\) in the four sites
+after taking the limit. Convexity passes to the limit as well.
+Finally, three wires of dimensions \(q,q,2q-1\) from \(p\)
+suffice. The local map at \(p\) keeps triples with \(j=a+i\)
+and outputs the pair \((a,i)\). Dividing by \(\log q\) gives
+\eqref{eq:threewires}.
+\end{proof}
+
+\subsection{Separation of a wire and a diagonal}
+A direct attempt to identify \(i\) at one site with \(a+i\) at
+another must account for the shift \(a\). The site holding the pair
+\((a,i)\) can remove the shift after interpolating a product of
+monomials. We read only degrees \(2u\) with \(u\) in a set
+without nonconstant three-term progressions. At these degrees the
+two monomial exponents must both equal \(u\).
+
+\begin{lemma}\label{lem:split}
+There are integers \(b_q\) with \(\log b_q=\log q-O(\sqrt{\log q})\)
+such that at four distinct sites \(A,V,W,D\), over any field,
+\[
+   H_q(A,V,W;D)\ge d(A,D)\log q+\delta(\{D,V,W\})\log b_q .
+\]
+\end{lemma}
+
+\begin{proof}
+Choose \(P\subset\{0,\ldots,\lfloor(q-1)/2\rfloor\}\)
+of size \(b_q\) with \(r+s=2u\) in \(P\) only for \(r=s=u\).
+For completeness, the sphere construction of Behrend \cite{Beh}
+gives the bound as follows. Put \(k=\lfloor\sqrt{\log q}\rfloor\)
+and \(l=\lfloor(q/2)^{1/k}/2\rfloor\) for large \(q\). Write
+vectors from \(\{0,\ldots,l-1\}^k\) in base \(2l\). Their numbers
+are less than \(q/2\), and adding two of them has no carries.
+At least \(l^k/(1+k(l-1)^2)\) vectors have the same squared
+Euclidean norm. Strict convexity excludes a nonconstant progression
+on this sphere. The stated estimate follows on taking logarithms.
+For bounded \(q\) one may take a singleton.
+
+Over an infinite field, or in a suitable finite extension of a
+finite field, we construct the restriction
+\begin{equation}\label{eq:splitrestriction}
+ E_{AD}(q)\tet\diag_{\{D,V,W\}}(b_q)
+      \ \preceq\ S_q(A,V,W;D).
+\end{equation}
+Choose a nonzero \(\tau\) with \(1,\tau,\ldots,\tau^{q-1}\)
+distinct. We exclude the roots of \(t^j-1\) for \(1\le j<q\),
+a finite set even in positive characteristic. Write \(x_j=\tau^j\). At \(V,W\) apply the respective maps
+\[
+ \ee_i\longmapsto\sum_{r\in P}x_i^r\ee_r,\qquad
+ \ee_j\longmapsto\sum_{s\in P}x_j^s\ee_s .
+\]
+For each \(u\in P\) choose weights \(c_{u,i}\) such that
+\[
+ \sum_{i=0}^{q-1}c_{u,i}x_i^d=\mathbf 1_{\{d=2u\}},
+             \qquad 0\le d<q.
+\]
+The Vandermonde matrix is invertible. At \(D\) apply
+\[
+ \ee_{a,i}\longmapsto
+     \sum_{u\in P}c_{u,i}\tau^{-au}\ee_a\otimes\ee_u .
+\]
+Since \(x_{a+i}=x_a x_i\) and \(0\le r+s\le q-1\), the
+coefficient with indices
+\(a,r,s,(a,u)\) is
+\(\tau^{a(s-u)}\mathbf 1_{\{r+s=2u\}}\). It is one exactly
+when \(r=s=u\), and zero otherwise. The equation on exponents
+is an integer equation even in positive characteristic.
+
+To descend the inequality, suppose a restriction of \(Y\) to \(X\)
+on \(k\) parties, both tensors defined over \(K\), is realized
+over a finite extension of degree \(d\). In its \(h\)-th power
+expand each of the \(k\) local maps on the full powers in a
+\(K\)-basis of the extension. Apply a \(K\)-linear functional
+fixing \(1\) to the output coefficients. This expresses
+\(\pow{X}{h}\) as a sum of at most \(d^k\) scalar multiples of
+restrictions of \(\pow{Y}{h}\) over \(K\). Thus
+\(F(X)^h\le d^k F(Y)^h\) for every spectral point over \(K\).
+Taking roots and letting \(h\to\infty\) gives \(F(X)\le F(Y)\).
+Apply this to \eqref{eq:splitrestriction} and add the prices of
+the two factors. This descent is also implicit in
+\cite[Lemma 2.3]{Geo}.
+\end{proof}
+
+\subsection{The two triangles and their common side}
+
+\begin{lemma}\label{lem:planar}
+If \(A,B,C,O\) lie in a spectral Euclidean plane and
+\(O\in\operatorname{conv}\{A,B,C\}\), then
+\[
+ \mathcal H(A,B,C;O)=|A-O|+|B-O|+|C-O|.
+\]
+\end{lemma}
+
+\begin{proof}
+The upper bound is \eqref{eq:threewires}. First suppose that
+\(O\) is interior to a nondegenerate triangle. Use \(O\) as the
+origin. Let the ray from \(A\) through \(O\) meet \(BC\) at \(M\),
+and put
+\[
+    D=2M,\qquad V=2B-D,\qquad W=2C-D .
+\]
+Thus \(B,C\) bisect \(DV,DW\), and \(O\) lies between \(V\) and
+\(W\) since \(M\) lies between \(B\) and \(C\). Also \(O\) lies
+between \(A\) and \(D\). These two incidences are the reason for
+the choice of the auxiliary triangle.
+
+\begin{center}
+\begin{tikzpicture}[scale=1.65]
+\coordinate (O) at (0,0);
+\coordinate (A) at (1.65,0);
+\coordinate (M) at (-1,0);
+\coordinate (D) at (-2,0);
+\coordinate (V) at (.6,2.1);
+\coordinate (W) at (-.4,-1.4);
+\coordinate (B) at (-.7,1.05);
+\coordinate (C) at (-1.2,-.7);
+\draw[line width=.65pt] (V)--(D)--(W)--cycle (D)--(A);
+\draw[dashed] (A)--(B)--(C)--cycle;
+\draw[thin,densely dotted] (B)--(O)--(C);
+\foreach \p/\dir in {O/below right,A/right,D/left,M/above left,V/above,W/below,B/above left,C/below left}
+  {\fill (\p) circle (1.25pt) node[\dir] {$\p$};}
+\end{tikzpicture}
+\end{center}
+
+The label \(i\) is shared at \(O,B\). Make \(a+i\) explicit at
+\(O\) by sending \(\ee_{a,i}\) to
+\(\ee_{a,i}\otimes\ee_{a+i}\), a local embedding with a left
+inverse. This second label is now shared at \(O,C\).
+Copy \(i\) to \(D,V\) and \(a+i\) to \(D,W\). The second copy at
+\(D\) simply appends another index there. Write \(\delta(ODV)\)
+for the price of the binary diagonal at these three sites.
+Since \(B,C\) lie on the corresponding sides, the copying bound
+\eqref{eq:copy} gives a total increase of at most
+\[
+  \bigl(\delta(ODV)-|B|\bigr)\log q
+      +\bigl(\delta(ODW)-|C|\bigr)\log(2q-1).
+\]
+At \(D\) the two labels determine the pair \((a,i)\).
+Discarding the indices at \(O,B,C\) by all-ones covectors now
+leaves \(S_q(A,V,W;D)\). Lemma~\ref{lem:split}, followed by
+division by \(\log q\) and passage to the limit, gives
+\[
+ \mathcal H(A,B,C;O)\ge |A-D|+\delta(DVW)
+       -\delta(ODV)-\delta(ODW)+|B|+|C|.
+\]
+The two smaller triangles form \(DVW\) with common side \(DO\).
+Their half-perimeters therefore satisfy
+\[
+ \delta(ODV)+\delta(ODW)=\delta(DVW)+|D|.
+\]
+As \(|A-D|=|A|+|D|\), this proves the equality.
+Boundary points and degenerate triangles follow by continuity,
+approximating the vertices by noncollinear triples and the
+barycentric coordinates of \(O\) by strictly positive ones.
+\end{proof}
+
+\section{The auxiliary site in an ambient space}\label{sec:cone}
+
+The price \(H_q(A,B,C;p)\) involves a correlated tensor.
+Projecting \(p\) onto the plane weakly decreases its distances
+to all three vertices, but this alone gives no comparison of the two tensor
+prices. We show that at any point where the squared distance to
+\(p\) is differentiable along the plane, the tangent cone contains
+parallel copies of the plane in the direction of \(p\). Joint
+convexity then compares the price with the planar estimate. We
+take the differentiability points near the projection onto the
+triangle, approaching from a direction that controls the linear
+term even when the projection is a vertex.
+
+\subsection{Parallel planes in the tangent cone}
+Let \(X\) be a complete \(\CAT\) space. We use its metric tangent
+cone \(C_zX\) at \(z\), with origin \(0\) and
+\(v=\log_z p\) the initial velocity of the segment from \(z\)
+to \(p\) traversed in time one. In the cone put
+\[
+ |u|=d(0,u),\qquad
+ [u,v]=\tfrac12\bigl(|u|^2+|v|^2-d(u,v)^2\bigr).
+\]
+The pairing is homogeneous in each variable under nonnegative
+dilations. Two rays of angle less than \(\pi\) span a Euclidean
+sector, and opposite rays form a line. We use the usual first
+variation formula and cone construction \cite[Chapters II.2--II.3]{BH}.
+
+\begin{lemma}\label{lem:translate}
+Let \(L\) be a Euclidean plane in \(X\), and assume that
+\(x\mapsto d(p,x)^2\) restricted to \(L\) is differentiable at
+\(z\in L\). Identify the tangent plane of \(L\) at \(z\) with
+\(\RR^2\subset C_zX\). For \(t\ge0\) set
+\[
+  P_t(x)=\operatorname{mid}(2x,2tv)\qquad(x\in\RR^2).
+\]
+Each \(P_t\) is an isometric embedding of the plane. We have
+\(P_t(0)=tv\), and \(t\mapsto P_t(x)\) is a constant-speed
+geodesic, possibly constant. Moreover
+\begin{equation}\label{eq:sector}
+ d(P_{2t}(x),tv)^2=|x|^2+2t[x,v]+t^2|v|^2 .
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+By first variation the differential of the given squared distance
+at \(z\) evaluates to \(-2[x,v]\) on a horizontal vector \(x\).
+Thus \([x,v]\) is linear in \(x\) on the plane. For fixed \(x\),
+work in the sector or line through \(x,v\). There \(P_t(x)\)
+is the ordinary sum \(x+tv\), giving the geodesic assertion,
+\eqref{eq:sector}, and
+\[
+ |P_t(x)|^2=|x|^2+2t[x,v]+t^2|v|^2 .
+\]
+The cases \(v=0\) and \(x=0\) follow directly.
+
+Write \(w=P_t(x)\). For any horizontal \(y\), the squared
+midpoint inequality gives
+\[
+ \begin{aligned}
+ d(w,y)^2
+ &\le \tfrac12 d(2x,y)^2+\tfrac12 d(2tv,y)^2
+                              -\tfrac14 d(2x,2tv)^2\\
+ &= |w|^2+|y|^2-2\bigl(x\cdot y+t[y,v]\bigr).
+ \end{aligned}
+\]
+The same calculation with \(-y\) changes the sign of the last
+parenthesis. The two upper bounds are both equalities, since the
+squared midpoint inequality applied to \(y,-y\) bounds the sum
+from below by \(2|w|^2+2|y|^2\). For each horizontal unit vector
+\(u\) we obtain
+\[
+ \lim_{R\to\infty}\bigl(R-d(P_t(x),Ru)\bigr)=x\cdot u+t[u,v].
+\]
+Taking differences for \(x,x'\) and maximizing over \(u\) yields
+\(d(P_t(x),P_t(x'))\ge |x-x'|\). The other inequality follows
+from convexity of distance between midpoints with the common
+endpoint \(2tv\).
+\end{proof}
+
+\subsection{Spectral prices in the tangent cone}
+The tangent cone of a complete geodesic spectral space carries
+compatible, jointly convex spectral prices \(H_z\)
+\cite[Lemma 5.2 and Appendix A.1]{AMV}. For positions \(x_j\)
+and geodesics \(\gamma_j\) from \(z\) to \(x_j\) in unit time,
+\begin{equation}\label{eq:tangent}
+ H_z(T;(\log_z x_j)_j)
+   =\lim_{s\downarrow0}s^{-1}H(T;(\gamma_j(s))_j)
+   \le H(T;(x_j)_j).
+\end{equation}
+Here is the limit argument in this setting. For each fixed nonzero
+tensor the price along the geodesics is convex and vanishes at
+\(s=0\). Thus the quotient is nonnegative and nondecreasing in
+\(s>0\), giving the limit and the inequality. By transport the
+limit depends only on the initial vectors, since the scaled
+distances converge to cone distances. On every finite set of
+distinct vectors with positive diameter the diagonal scale
+converges to a positive number, bounded below by the limiting
+diameter. Hence the normalized spectral identities pass to the
+limit just as in Lemma~\ref{lem:extension}. Transport gives the
+extension from geodesic velocities to their metric completion.
+The cone is geodesic, so joint convexity there follows also from
+\cite[Corollary 3.4]{Geo}.
+
+By applying \eqref{eq:tangent} to each \(S_q\) and then taking the limit in
+Lemma~\ref{lem:rate}, we obtain the same inequality for
+\(\mathcal H\) and its tangent version \(\mathcal H_z\).
+
+\subsection{A comparison at the nearest point}\label{sec:proj}
+
+We use the same first variation argument for two prices. The first
+is \(\mathcal H\). The second, needed later, is the price of a
+single shared bit. We isolate the comparison to make clear why a
+nearest point at the boundary causes no loss.
+
+\begin{lemma}\label{lem:proj}
+Let \(G(y_1,\ldots,y_k;p)\) be a continuous price on complete
+geodesic spectral spaces. Assume it is jointly convex and satisfies
+the tangent inequality \eqref{eq:tangent}. Suppose that whenever the
+\(y_i\) lie in a spectral Euclidean plane, and \(p\) is arbitrary,
+\begin{equation}\label{eq:comparison}
+  G(y_1,\ldots,y_k;p)\le C(\mathbf y)+\sum_i c_i d(y_i,p)
+\end{equation}
+with fixed weights \(c_i\ge0\) and \(C\) depending continuously
+only on the mutual distances of the \(y_i\).
+Let \(O\) be the nearest point to \(p\) in a nonempty closed
+convex subset \(D\) of such a plane. Write the sites in this
+plane as \(x_i=O+r_i u_i\), with \(r_i\ge0\) and \(u_i\) unit
+vectors. Assume the following.
+\begin{enumerate}
+\item For all sufficiently small \(h>0\),
+\(O+hs\in D\), where \(s=\sum_i c_i u_i\).
+\item For positive radii \(R_i\) that can be taken arbitrarily close
+to the \(r_i\), equality holds in \eqref{eq:comparison} for
+\(y_i=R_i u_i\) and \(p=0\) under every isometric placement of the
+plane in a spectral space.
+\end{enumerate}
+Then
+\[
+       G(\mathbf x;p)\ge C(\mathbf x)+\sum_i c_i r_i .
+\]
+\end{lemma}
+
+\begin{proof}
+On the plane put \(\phi(z)=d(p,z)^2\). This is convex and
+has a Lipschitz constant \(M\) near \(O\). By Rademacher's
+theorem, for each sufficiently small \(h>0\) we can choose a
+point \(z\) of differentiability with \(|z-(O+hs)|\le h^2\).
+Since \(O\) minimizes \(\phi\) on \(D\),
+\[
+  D\phi(z)(z-O)\ \ge\ \phi(z)-\phi(O)
+              \ \ge\ -Mh^2.
+\]
+Using \(\|D\phi(z)\|\le M\) gives \(D\phi(z)s\ge-2Mh\).
+In \(C_z X\) put \(v=\log_z p\) and identify horizontal vectors
+with vectors of the original plane by translation. By first
+variation,
+\begin{equation}\label{eq:normal}
+     [s,v]=-\tfrac12 D\phi(z)s\le Mh.
+\end{equation}
+
+Fix radii as in the second assumption and put \(y_i=R_i u_i\).
+In the tangent cone, let
+\[
+ f(t)=G_z(\mathbf y;tv),\qquad
+ g(t)=G_z((P_{2t}(y_i))_i;tv),\qquad
+ B=C(\mathbf y)+\sum_i c_i R_i ,
+\]
+where \(G_z\) denotes the same price in the cone.
+The isometric plane \(P_t\) of Lemma~\ref{lem:translate} has
+origin \(tv\), and each \(P_t(y_i)\) is the midpoint of
+\(y_i\) and \(P_{2t}(y_i)\). Our equality assumption and joint
+convexity yield
+\[
+       f(0)=B=G_z((P_t(y_i))_i;tv)\le (f(t)+g(t))/2 .
+\]
+The mutual distances of the sites in \(g(t)\) are unchanged.
+By \eqref{eq:sector} and the tangent line bound for the square root,
+\[
+ d(P_{2t}(y_i),tv)
+    \le R_i+t[u_i,v]+\frac{t^2 |v|^2}{2R_i}.
+\]
+Consequently \(g(t)\le B+t[s,v]+O(t^2)\), with \(h\) and
+the positive radii fixed. Using convexity of \(f\) for \(0<t<1\),
+\[
+   B+t(f(1)-B)\ge f(t)\ge B-t[s,v]-O(t^2).
+\]
+Letting \(t\downarrow0\) first gives \(f(1)\ge B-[s,v]\).
+The tangent inequality at \(z\) therefore gives
+\[
+ G((z+y_i)_i;p)\ \ge\ f(1)\ \ge\ B-Mh.
+\]
+Let \(h\downarrow0\), then \(R_i\to r_i\). Continuity proves
+the claim. No uniform quadratic remainder as \(R_i\to0\) is needed.
+\end{proof}
+
+\begin{proposition}\label{prop:offplane}
+Let a complete geodesic spectral space contain a Euclidean plane
+with an ordered triple \(\mathbf x=(A,B,C)\). For any point \(p\)
+let \(O\) be its nearest point in the closed triangle
+\(\operatorname{conv}\{A,B,C\}\). For every integer \(q\ge2\),
+\[
+ \frac{H_q(A,B,C;p)}{\log q}
+ \ \ge\ \mathcal H(A,B,C;p)
+ \ \ge\ \sum_i |x_i-O|\ \ge\ L(\mathbf x).
+\]
+In particular \(\min_p\mathcal H(A,B,C;p)=L(\mathbf x)\).
+\end{proposition}
+
+\begin{proof}
+Use Lemma~\ref{lem:proj} for \(\mathcal H\) with \(C(\mathbf y)=0\),
+\(c_i=1\) and \(D=\operatorname{conv}\{A,B,C\}\).
+The required upper bound is \eqref{eq:threewires}. For each
+positive \(r_i=|x_i-O|\) take \(u_i=(x_i-O)/r_i\).
+If all radii are positive, then \(0\in\operatorname{conv}\{u_i\}\).
+Indeed rescale the barycentric weights of \(O\) by \(r_i\) and
+normalize. Also \(O+h\sum_i u_i\) stays in the triangle for
+small \(h\), since the weights \(h/r_i\) on the vertices can
+be completed to a convex combination by putting the remaining
+mass at \(O\).
+
+If just one radius vanishes, take its direction opposite to
+one of the two given directions. The sum of the three directions
+is now the remaining direction, so the required displacement is
+along a side. For two vanishing radii choose their directions
+opposite to one another. Again the displacement is feasible. The
+case of three vanishing radii is immediate from nonnegativity.
+
+In every case with at least one positive radius, the directions
+have zero in their convex hull. This remains true under any
+positive rescaling, by dividing their convex weights by the
+respective factors and renormalizing. Lemma~\ref{lem:planar}
+therefore gives the equality assumption of Lemma~\ref{lem:proj}.
+This proves the middle inequality. The other inequalities follow
+from Lemma~\ref{lem:rate} and the definition of \(L\). For a
+planar median the three-wire upper bound gives equality in the
+minimum.
+\end{proof}
+
+\section{Binary tensors on the addition table}\label{sec:binary}
+
+\begin{proof}[Proof of the capacity identity in Theorem~\ref{thm:planarcap}]
+Fix the plane and the triple \(\mathbf x=(A,B,C)\) and set
+\(F=F_{\mathbf x}\). Inequality \eqref{eq:upperplane} supplies
+the upper bound. For the reverse bound apply
+Lemma~\ref{lem:extension} to \(S_q\) with the whole plane as
+the old space. Indeed, retaining \(i=0\) at the fourth index and
+contracting the second and third indices with all-ones covectors
+gives a wire of size \(q\) from the new site to \(A\).
+Proposition~\ref{prop:offplane} now gives
+\begin{equation}\label{eq:finitealphabet}
+ \sup_{h,\xi}\frac{\log F(S_q^h[\xi])}{h}
+       \ge \kappa(\mathbf x)\log q .
+\end{equation}
+The contraction is supported on triples of length-\(h\) words
+with the third equal to the digitwise sum of the first two.
+Read these words in base \(2q-1\), padding the three indices to
+side \(d=(2q-1)^h\). This encoding must be injective on
+all three indices so that coordinate projection recovers the
+contracted tensor. The larger base ensures this property. No
+carries occur, so \(i+j=k\) holds for every surviving
+triple. The supremum exponent on these addition tables is at least
+\(\kappa(\mathbf x)\log q/\log(2q-1)\), which tends to
+\(\kappa(\mathbf x)\).
+
+To remove the coefficients, take a nonzero tensor \(U\) on this
+addition table. In \(\pow{U}{s}\) group the entries by the number
+of occurrences of each triple in \(\supp U\), as in the type
+construction of Kaski and Michałek \cite{KM}. Each group is a
+scalar times a binary tensor \(U_\nu\) and there are at most
+\((s+1)^{|\supp U|}\) groups. The digitwise equation allows base
+\(d\) this time, since each digit sum already lies in \([d]_0\).
+Thus \(U_\nu\in\mathcal B_{d^s}\). By ordinary subadditivity,
+\[
+    F(U)^s\le (s+1)^{|\supp U|}\max_\nu F(U_\nu).
+\]
+For fixed \(U\), take logarithms to base \(d^s\) and let
+\(s\to\infty\). The polynomial factor contributes \(o(1)\),
+so the supremum over binary tensors already has the required value.
+\end{proof}
+
+\subsection{A finite list for all fields and triangles}
+
+\begin{lemma}\label{lem:list}
+For every \(\eps>0\) there is a \(d_0\) such that for every field,
+spectral Euclidean plane and triple of positive diameter, some
+\(2\le d\le d_0\) and some \(T\in\mathcal B_d\) satisfy
+\[
+       F_{\mathbf x}(T)>d^{\kappa(\mathbf x)-\eps}.
+\]
+\end{lemma}
+
+\begin{proof}
+Otherwise choose a sequence of counterexamples for \(d_0\to\infty\).
+Choose coordinates with the first vertex at zero and rescale
+distances and prices by the same factor to give each triple
+diameter one. These changes preserve the normalized evaluations
+and the ratio \(\kappa\). Pass to a subsequence on which the
+triples converge to a triple \(\mathbf x\) of diameter one and
+the characteristics are constant or tend to infinity.
+
+In constant characteristic restrict the prices to tensors over
+the common prime field. For characteristics tending to infinity,
+use tensors over \(\mathbb Q\) and reduce coefficients at the
+current prime wherever defined. A fixed nonzero rational tensor
+is defined and nonzero eventually. Every fixed restriction identity
+between rational tensors also remains valid eventually, by reducing
+the finitely many entries of its linear maps.
+
+Take a limit along a nonprincipal ultrafilter for each nonzero
+tensor over this common field and each fixed placement in the
+plane. Transport bounds these real prices. On a finite set of at
+least two distinct sites the normalization is the same positive
+half-perimeter throughout. The spectral identities, restriction
+inequalities and compatibility under insertion of trivial indices
+pass to the limit one relation at a time. This gives a spectral
+plane over the common field. Transport also allows the moving
+triples to be replaced by their limit for each fixed tensor.
+As \(\delta_{\mathbf x}\ge1\) and \(\kappa\) is continuous here,
+the limiting evaluation fails the stated strict inequality at
+every \(d\). This contradicts the capacity identity just proved.
+\end{proof}
+
+\subsection{A single sequence with efficient entry computation}
+For \(N\ge 1\), set
+\[
+ D=\lfloor(\lfloor\log N\rfloor)^{1/3}\rfloor,\qquad
+ L=\sum_{d=2}^{D}2^{d^2}.
+\]
+If \(D<2\), use just the entry \(1\) at \((0,0,0)\).
+Otherwise put \(r=\lfloor N/(4L)\rfloor\) and use the same
+fallback if \(r<D\). For all remaining \(N\), proceed as follows.
+
+List all \(d\times d\) bit arrays for \(2\le d\le D\), ordered
+first by \(d\), then by the binary integer read in row-major order.
+The array in position \(s\in\{1,\ldots,L\}\) specifies \(T_s\)
+by using its \((i,j)\) entry on \((i,j,i+j)\) if \(i+j<d\),
+with zeros elsewhere. Allow repetitions. Put
+\(h_s=\lfloor\log_d r\rfloor\), and use base \(d\) to index
+\(\pow{T_s}{h_s}\). All \(h_s\) are positive.
+
+Form \(U_N\) on \([N]_0^3\) by placing these powers in blocks via
+\begin{equation}\label{eq:blocks}
+   (i,j,k)\longmapsto
+   \bigl((s-1)r+i,\ (s-1)r+j,\ 2(s-1)r+k\bigr),
+\end{equation}
+setting all remaining entries to zero. The blocks are disjoint in
+each index, lie in the prescribed range and preserve \(i+j=k\).
+In fact \(d^{h_s}\le r\) and \(2Lr\le N/2\).
+
+\begin{proposition}\label{prop:universal}
+Uniformly in the field, the spectral plane and the ordered triple,
+\[
+       \log_N F_{\mathbf x}(U_N)=\kappa(\mathbf x)+o(1).
+\]
+In particular \(\R_K(U_N)\ge N^{\rho-o(1)}\) uniformly over
+all fields \(K\).
+\end{proposition}
+
+\begin{proof}
+Fix \(0<\eps<1\). Since \(\log L=O((\log N)^{2/3})\), we
+eventually have \(r\ge D\) and \(D\ge d_0(\eps)\). The list then
+contains a \(T_s\) as in Lemma~\ref{lem:list}. Restriction to
+its block gives
+\[
+ F_{\mathbf x}(U_N)\ge F_{\mathbf x}(T_s)^{h_s}
+            \ge (r/d)^{\kappa(\mathbf x)-\eps}.
+\]
+Here \(\log(r/d)=(1-o(1))\log N\) uniformly for \(d\le D\),
+and \(1\le\kappa(\mathbf x)\le4/3\). Together with
+\eqref{eq:upperplane} this proves the limit. Every field admits
+a spectral plane, so an equilateral triangle and
+\(F_{\mathbf x}\le\R_K\) give the assertion about rank.
+\end{proof}
+
+One need not produce the list to read an entry. The first index
+specifies the proposed block by integer division. We discard
+indices outside the listed blocks. At most \(D\) partial sums
+locate the alphabet and the \(d^2\)-bit array. After checking the
+other two offsets and the bounds \(d^{h_s}\), one reads at most
+\(\log N\) triples of digits and checks the equation and the
+corresponding bit for each triple. The floors in the construction
+are computable by integer arithmetic. This takes polynomial time
+in \(\log N\).
+
+\section{Symmetry, full subrank and fixed support}\label{sec:sym}
+
+We use Strassen's tight-support theorem \cite{Str91} in its
+monomial form \cite[Theorem 1.37 and Corollary 3.22]{CVZ}.
+If a tight three-tensor of side \(n\) admits a probability
+distribution on its support with all three marginals uniform,
+then \(\Q_K(T)=n\). Indeed, the maximum of the minimum of
+the three marginal entropies is then \(\log n\). The lower bound
+uses coordinate restrictions to a diagonal support in powers,
+which work over every field since the surviving nonzero coefficients
+can be rescaled individually. The upper bound is a flattening.
+In particular such a tensor is concise.
+
+\begin{proof}[Proof of Theorem~\ref{thm:main} and completion of
+Theorem~\ref{thm:planarcap}]
+First suppose \(n=2m+1\), \(m\ge16\). Put \(N=\lfloor m/16\rfloor\).
+Place \(U_N\) in the three disjoint intervals given by
+\begin{equation}\label{eq:signedblock}
+    (i,j,k)\longmapsto (N+i,\ 2N+j,\ -3N-k).
+\end{equation}
+Include all permutations of its support and put a one at each
+included position. All triples have coordinate sum zero and their
+coordinates are in \([-4N,4N]\).
+
+To make every marginal uniform we add the permutations of the
+following \(n\) triples. For \(0\le u\le 2m\), let \(v\) be
+\(u+m\) reduced modulo \(2m+1\) to \(\{0,\ldots,2m\}\) and
+put \(w=3m-u-v\). Add
+\begin{equation}\label{eq:matching}
+             (u-m,v-m,w-m).
+\end{equation}
+For \(u\le m\) the sums \(u+v\) run from \(m\) to \(3m\) in
+steps of two. For \(u>m\) they run from \(m+1\) to \(3m-1\)
+in steps of two. Thus \(u,v,w\) each run through all \(n\) labels.
+Their centered triples have sum zero and yield the required
+distribution by assigning mass \(1/n\) to each original triple.
+Every added triple has two coordinates differing by \(m\) or \(m+1\).
+Since \(8N<m\), no such entry interferes with \eqref{eq:signedblock}.
+As the three intervals there are disjoint, projecting to them in
+their given order extracts \(U_N\).
+
+Let \(B_n\) be the indicator of this union. It is tight using the
+same integer labels on every index. Its full asymptotic subrank
+follows from the distribution. Proposition~\ref{prop:universal}
+and the restriction just constructed give
+\[
+    F_{\mathbf x}(B_n)\ge F_{\mathbf x}(U_N)
+           \ge n^{\kappa(\mathbf x)-o(1)}
+\]
+uniformly, since \(N\) grows linearly in \(n\).
+Equation~\eqref{eq:upperplane} gives the matching upper bound.
+Deciding whether a triple occurs requires checking at most six
+orders. In \eqref{eq:matching} the first coordinate determines
+\(u\), and in \eqref{eq:signedblock} the offsets recover the
+three indices of \(U_N\). Thus each entry is computable in time
+polynomial in \(\log n\).
+
+For odd \(n\) with \(m<16\) use \eqref{eq:matching} alone
+with its permutations. The matching for \(n=1\) is the central
+entry. For even \(n\) take \(B_{n-1}\) in direct sum with one
+unit. Use the old labels on the first block and \(2n,3n,-5n\)
+on the new coordinate in the three factors, respectively.
+Symmetry of the coefficient array is preserved, and the matching
+extends by one triple. Restriction to the old block retains the
+limiting exponent uniformly. This completes the proof of
+Theorem~\ref{thm:planarcap}. Choosing an equilateral triangle gives
+\(\R_K(B_n)\ge n^{\rho-o(1)}\). The universal upper bound
+\eqref{eq:upper} now proves Theorem~\ref{thm:main}.
+\end{proof}
+
+\subsection{Two coefficient choices on the largest tight support}
+We give the interpolation bound in a form that will also apply in
+Section~\ref{sec:ring}. Over a commutative ring \(A\) with identity,
+we use free modules in the given bases and define rank by sums of
+simple tensors over \(A\). Its regularization \(\R_A\) is defined
+as over a field.
+
+\begin{lemma}\label{lem:middle}
+For every nonzero commutative ring \(A\) with identity,
+\(\R_A(J_m)\le2n-1\).
+\end{lemma}
+
+\begin{proof}
+After shifting each label by \(m\), the tensor extracts the
+coefficients of degrees \(m,\ldots,3m\), in reverse order,
+from the product of two polynomials of degree at most \(2m\).
+Put \(D=4m+1=2n-1\). To interpolate at \(D\) points we need
+their pairwise differences to be units. Work over
+\[
+  E=A[t]\Big/\Big(1+t\prod_{j=1}^{D-1}(t^j-1)\Big).
+\]
+The polynomial is monic, so \(E\) is free of finite rank \(e\)
+over \(A\) with a basis starting with \(1\). In \(E\), \(t\)
+and each \(t^j-1\) in the product are units. Thus the Vandermonde
+matrix at \(1,t,\ldots,t^{D-1}\) has unit determinant. Evaluation,
+pointwise multiplication and interpolation give
+\(\mathrm R_E(J_m)\le D\).
+
+For \(\pow{J_m}{h}\) expand the first two vectors of each of
+the \(D^h\) simple summands in the \(A\)-basis of \(E\).
+Absorb the two basis elements into the third vector and apply
+the \(A\)-linear projection onto the coefficient of \(1\).
+The tensor on the left is fixed, and the new rank bound is
+\(e^2D^h\). Taking roots proves the lemma. This is the finite
+free case of the descent in \cite[Theorem 2.11]{Sh}.
+\end{proof}
+
+Both \(J_m\) and \(P_m\) have the matching \eqref{eq:matching}.
+Consequently their asymptotic subranks are \(n\).
+For every spectral point \(F\) we have
+\(\Q_K(T)\le F(T)\le\R_K(T)\), by applying monotonicity to
+powers and taking roots. Since \((\lambda-1)B_n=P_m-J_m\)
+and nonzero scalars preserve \(F\),
+\[
+   F(B_n)\le F(P_m)+F(J_m)\le F(P_m)+2n-1\le 3F(P_m).
+\]
+In particular the conclusion of Theorem~\ref{thm:planarcap}
+about \(B_n\) holds for \(P_m\) as well, uniformly in \(\lambda\).
+Taking an equilateral evaluation and using \eqref{eq:upper}
+proves the deterministic assertions of Theorem~\ref{thm:signs}.
+For either choice \(J_m,P_m\) all support functionals take
+the value \(n\). They are bounded below by the asymptotic
+subrank and above by \(n\) by the weighted entropy formula
+\cite[Section 3.3]{CGLVW}, \cite[Section 5]{Str94}.
+
+\section{Random coefficients on the central plane}\label{sec:random}
+
+For a symmetric array, a change on one permutation orbit affects
+at most six entries. This makes spectral values concentrate about
+their means. The issue is to lower-bound the mean, since a given
+array of large spectral value can have very small probability.
+
+\begin{lemma}\label{lem:random}
+Let \(X\) be a random binary mask on \(\Lambda_m\), with an
+independent fair bit on each orbit under index permutations and
+zeros elsewhere. Set \(n=2m+1\) and \(b=\lceil\log(2n^2)\rceil\).
+For any spectral point \(F\) and any symmetric binary tensor \(U\)
+supported on \(\Lambda_m\),
+\[
+              \mathbb E F(X)\ \ge\ \frac{F(U)}{4b}.
+\]
+\end{lemma}
+
+\begin{proof}
+Draw an independent uniform integer from \([2^b]_0\) on each
+orbit, forming a symmetric array \(Z\). Let \(Z'\) be \(Z+U\)
+reduced entrywise modulo \(2^b\). Translation on each orbit
+preserves the uniform law. Hence all \(2b\) binary layers of the
+two arrays have the law of \(X\). Independence between the two
+arrays is unnecessary.
+
+There are at most \(n^2\) orbits, so with probability at least
+\(1-n^2/2^b\ge1/2\) no entry wraps. On this event \(U=Z'-Z\)
+over the integers and therefore over \(K\). Expand the difference
+in binary layers. A nonzero scalar preserves \(F\), and a zero
+scalar can only remove a term. Ordinary subadditivity therefore
+bounds \(F(U)\) by the sum of the \(2b\) layer values on this
+event. The unconditional expectation of that sum is
+\(2b\,\mathbb E F(X)\), which is at least \(F(U)/2\).
+\end{proof}
+
+\begin{proof}[Completion of the proof of Theorem~\ref{thm:signs}]
+Take \(F\) from an equilateral triangle over \(K\). Apply
+Lemma~\ref{lem:random} to \(U=B_n\). For \(Y=X\) or
+\(Y=J_m+(\lambda-1)X\), subadditivity gives
+\[
+ \mu:=\mathbb E F(Y)
+     \ \ge\ \frac{F(B_n)}{4b}-(2n-1)
+     \ \ge\ n^{\rho-o(1)}
+\]
+uniformly, since \(\rho>1\).
+
+Changing one bit changes \(Y\) by a tensor of rank at most six.
+Applying subadditivity in both directions shows that \(F(Y)\)
+changes by at most six. To see the resulting tail estimate, reveal
+the \(M\le n^2\) independent fair bits in order and consider the
+conditional expectations of \(F(Y)\). Given any past, the next
+increment is equally likely to be \(a\) or \(-a\) for some
+\(0\le a\le3\), since the two possible conditional means differ
+by at most six. Its conditional exponential moment at \(t\) is
+\(\cosh(ta)\le\exp(9t^2/2)\). Iterating, applying Markov's
+inequality at \(-t\) and choosing \(t=s/(9M)\) gives
+\[
+   \Pr\{F(Y)\le\mu-s\}\le\exp\bigl(-s^2/(18M)\bigr)
+   \qquad (s>0).
+\]
+Taking \(s=\mu/2\) gives a failure probability of at most
+\(\exp(-\mu^2/(72n^2))\). More explicitly, choose a common
+\(\alpha_n\downarrow0\) with \(\mu\ge n^{\rho-\alpha_n}\)
+for all the fields and alphabets under consideration. We may
+take \(\eta_n=2\alpha_n+\log_n72\) in the theorem.
+Now use \(F(Y)\le\R_K(Y)\) and \eqref{eq:upper}.
+\end{proof}
+
+\section{Coefficients on hypergraph supports}\label{sec:hyper}
+
+The projection argument also computes the cost of changing the
+coefficients of a graph tensor. On the support for matrix
+multiplication it gives a different exponent from the one on
+the integer addition table.
+
+\begin{proposition}\label{prop:projection}
+Let \(E\) be a nonempty finite subset of a spectral Euclidean
+plane \(\Pi\) in a complete geodesic spectral space. For one
+arbitrary point \(p\) of the space, let \(O\) be its nearest
+point in \(\Pi\). Then
+\[
+          \delta(E\cup\{p\})\ \ge\ \delta(E\cup\{O\}).
+\]
+\end{proposition}
+
+\begin{proof}
+For a cyclically ordered list of distinct sites in the ambient
+space the price of a shared bit is at most half the length of
+the cycle. For three points this is the triangle bound in
+\cite[Section 5.1, pp.~24--25]{Geo}. Here is a proof using
+Section~\ref{sec:sym}. Put three wires of size \(q\) around the
+triangle. Their product is tight, using the respective labels
+\[
+ (i,j)\mapsto i+qj,\qquad
+ (j,k)\mapsto -qj+q^2 k,\qquad
+ (k,i)\mapsto -q^2 k-i
+ \quad (i,j,k\in[q]_0).
+\]
+They are injective on the three pairs. The uniform distribution
+on the triples has uniform marginals, so the asymptotic subrank
+is \(q^2\). The product has price \(\log q\) times the perimeter,
+hence the shared-bit price is at most half the perimeter.
+Inserting a new site \(z\) between \(a,b\) on a cycle
+costs at most
+\[
+    \delta(\{a,b,z\})-d(a,b)
+    \ \le\ \tfrac12\bigl(d(a,z)+d(z,b)-d(a,b)\bigr)
+\]
+by \eqref{eq:copy}. Starting with a segment traversed twice
+proves the cycle bound. Repetitions can be removed by shortcutting.
+
+If \(O\in\operatorname{conv}E\), the assertion follows from
+monotonicity and the planar formula. Otherwise list the extreme
+points of \(\operatorname{conv}(E\cup\{O\})\) in cyclic order as
+\(O,x_1,\ldots,x_k\), allowing \(k=1\) for a segment.
+Dropping the other points of \(E\) can only decrease the price.
+Apply Lemma~\ref{lem:proj} to the shared bit at \(x_1,\ldots,x_k,p\)
+with \(D=\Pi\). The cycle bound gives \eqref{eq:comparison} with
+\[
+ C(\mathbf x)=\tfrac12\sum_{i=1}^{k-1}|x_{i+1}-x_i|,
+ \qquad c_i=\tfrac12\bigl(\mathbf 1_{\{i=1\}}+\mathbf 1_{\{i=k\}}\bigr).
+\]
+All radii are positive, and the planar polygon realizes equality
+at \(O\) in every spectral plane by \cite[Theorem 5.3]{Geo}.
+Thus the lower bound is exactly its half-perimeter.
+\end{proof}
+
+Fix \(k\) sites \(\mathbf x=(x_1,\ldots,x_k)\) in a spectral
+plane \(\Pi\), of positive diameter. Use \(\delta_{\mathbf x}\)
+and \(F_{\mathbf x}\) for their diagonal scale and normalized
+evaluation. Let \(\mathcal E\) be a nonempty list of nonempty
+subsets of \(\{1,\ldots,k\}\), allowing repeated edges.
+Each edge \(e\) carries a label \(a_e\in[q]_0\), seen by all its
+vertices. Write \(a(i)\) for the tuple of labels seen at \(i\),
+and \(x_e=\{x_i:i\in e\}\). We allow arbitrary coefficients
+on the resulting support,
+\[
+      T_q(c)=\sum_{a\in[q]_0^{\mathcal E}}
+          c_a\ \bigotimes_{i=1}^k\ee_{a(i)} .
+\]
+
+\begin{theorem}\label{thm:hyper}
+Over every field, for either alphabet \(\mathcal A=K\) or
+\(\mathcal A=\{0,1\}\), we have
+\[
+ \lim_{q\to\infty}\ \sup_{0\ne c\in\mathcal A^{[q]_0^{\mathcal E}}}
+       \log_q F_{\mathbf x}(T_q(c))
+   =\frac{1}{\delta_{\mathbf x}}\min_{z\in\Pi}
+          \sum_{e\in\mathcal E}\delta(x_e\cup\{z\}).
+\]
+The same formula holds for any two distinct nonzero coefficients.
+\end{theorem}
+
+\begin{proof}
+Write \(M\) for the minimum in the numerator, attained since
+each summand dominates the distance to any member of \(x_e\).
+Include a new index holding the whole label tuple \(a\), with
+all coefficients one. At a new site \(p\) this is a product of
+independent diagonals and has price
+\[
+          \sum_{e\in\mathcal E}\delta(x_e\cup\{p\})\log q .
+\]
+Contraction at a planar minimizer gives the upper bound.
+Conversely, fixing all but one edge label and discarding its
+copies except at one old site and the new site gives a wire.
+Lemma~\ref{lem:extension} therefore applies. In its extension
+Proposition~\ref{prop:projection} bounds the displayed price
+below by \(M\log q\), using the same projected point for every
+edge. The contractions of the \(h\)-th power are precisely
+\(T_{q^h}(c)\) after reading the words on each edge as new
+labels. This proves equality for the supremum over alphabet
+sizes with unrestricted coefficients.
+
+The type decomposition in Section~\ref{sec:binary} applies
+unchanged. A power of \(T_q(c)\) is a sum of polynomially many
+scalar multiples of binary masks on the corresponding larger
+support, since each vertex can regroup its own words by edge.
+Thus binary masks give the same supremum. To get a limit, fix
+a binary mask at size \(d\) and take its
+\(\lfloor\log_d q\rfloor\)-th power, padding each edge alphabet
+to size \(q\) with zeros. The lower limiting exponent is at least
+that of the fixed mask. Taking the supremum proves the limit.
+
+Finally let \(X\) be any such mask, let \(J=T_q(\mathbf 1)\)
+and let \(a,b\) be distinct nonzero field elements. Then
+\[
+    F_{\mathbf x}(X)\le
+        F_{\mathbf x}(aJ+(b-a)X)+F_{\mathbf x}(aJ).
+\]
+Both terms on the right use only the allowed values. Taking a
+maximum costs at most a factor of two, proving the last claim.
+\end{proof}
+
+\begin{corollary}\label{cor:mm}
+For the matrix multiplication support
+\[
+       \sum_{i,j,k\in[q]_0} c_{ijk}\,
+            \ee_{ij}\otimes\ee_{jk}\otimes\ee_{ki}
+\]
+and any ordered planar triple of positive diameter, the optimal
+limiting exponent of \(F_{\mathbf x}\), measured in the side
+\(q^2\), is \((1+\kappa(\mathbf x))/2\) for any of the alphabets
+in Theorem~\ref{thm:hyper}.
+\end{corollary}
+
+\begin{proof}
+The three edges are the three pairs of vertices. Summing the
+planar half-perimeters with the additional point \(z\) gives
+\(\delta_{\mathbf x}+\sum_i|x_i-z|\). Minimize and divide by
+\(2\delta_{\mathbf x}\).
+\end{proof}
+
+The all-ones matrix multiplication tensor is the product of the
+three wires, with \(F_{\mathbf x}\)-value \(q^2\). Thus changing
+its coefficients recovers exactly half of the possible increase
+in the planar exponent from \(1\) to \(\kappa(\mathbf x)\).
+For an equilateral triangle the new exponent is
+\(1/2+1/\sqrt3\). This is a statement about planar evaluations.
+Computing asymptotic rank would require control of the other
+spectral points as well.
+
+\subsection{Comparison with direct sums of matrix products}
+
+For context we record why extracting direct sums of unweighted
+matrix products misses the exponent of Theorem~\ref{thm:main}.
+Zhou \cite[Theorem 1.7]{Zhou} gives \(9/8\) as the optimal
+three-party graph exponent. For tripartitioning tensors Weisz
+\cite[Theorem 3]{Weisz} bounds the exponent obtainable from the
+asymptotic sum inequality by the same number. The following
+elementary observation bounds even the asymptotic rank of the
+entire direct sum.
+
+Let \(V\) be a direct sum of matrix multiplication tensors of
+arbitrary rectangular sizes, and \(D\) the largest of its three
+flattening ranks. Then
+\[
+                        \R_K(V)\le D^{9/8}.
+\]
+Indeed, by \cite[Corollary 1.2]{MM}, for every \(\eps>0\)
+the ordinary rank of square multiplication of size \(r\) is
+at most \(C_\eps r^{9/4+\eps}\). This follows first at powers
+of two by the definition of asymptotic rank and then at every
+size by padding. In a rectangular product with parameters
+\(a\ge b\ge c\), up to relabeling, block the two larger
+dimensions into pieces of size at most \(c\). Its ordinary
+rank is bounded by
+\[
+ C_\eps\lceil a/c\rceil\lceil b/c\rceil c^{9/4+\eps}
+ \ \le\ 4C_\eps ab\,c^{1/4+\eps}
+ \ \le\ 4C_\eps (ab)^{9/8+\eps/2}.
+\]
+Here \(ab\) is the largest flattening rank of the block.
+The tensor \(\pow V h\) is again a direct sum of rectangular
+products. The sum of the blockwise largest flattening ranks
+is at most \(3D^h\), by adding the ranks in each direction.
+Since the exponent in the last display exceeds one,
+\(\mathrm R_K(\pow V h)\le4C_\eps(3D^h)^{9/8+\eps/2}\).
+Take \(h\)-th roots, then let \(\eps\downarrow0\).
+
+In particular, if \(V\) is obtained by restriction or degeneration
+from the \(h\)-th power of a side-\(n\) tensor, its flattening
+ranks are at most \(n^h\), since the corresponding minors vanish.
+Thus even \(\R_K(V)^{1/h}\) is at most \(n^{9/8}\).
+
+\section{Two coefficients over a commutative ring}\label{sec:ring}
+
+Nilpotent differences give an obstruction to the high exponent.
+For example, the two signs in \(\mathbb Z/4\mathbb Z\) are distinct,
+but every signing of \(\Lambda_m\) has asymptotic rank at most
+\(2n-1\) over this ring.
+
+\begin{corollary}\label{cor:ring}
+Let \(A\) be any nonzero commutative ring with identity.
+The same sequence \(B_n\) has
+\(\R_A(B_n)=n^{\rho-o(1)}\), uniformly in \(A\).
+For \(n=2m+1\), \(a,b\in A\), and any binary mask \(X\)
+supported on \(\Lambda_m\), put
+\[
+       T_X=aJ_m+(b-a)X .
+\]
+\begin{enumerate}
+\item If \(b-a\) is nilpotent, then
+\(\R_A(T_X)=\R_A(aJ_m)\) for every \(X\). This value is zero
+if \(a\) is nilpotent and lies in \([n,2n-1]\) otherwise.
+\item If \(b-a\) is not nilpotent, then
+\(\R_A(T_{B_n})=n^{\rho-o(1)}\). For the fair symmetric mask
+of Lemma~\ref{lem:random}, the probability bound of
+Theorem~\ref{thm:signs} holds for \(\R_A(T_X)\) with a common
+choice of \(\eta_n\to0\) for all such rings and coefficients.
+\end{enumerate}
+\end{corollary}
+
+\begin{proof}
+Yan and Gan \cite[Theorem 1.1]{YG} give the upper bound \(n^\rho\)
+over \(A\) by taking three equal logarithmic dimensions. Under
+a homomorphism from \(A\) to a field, rank can only decrease,
+also on each power. Reduction modulo any maximal ideal gives the
+lower bound for \(B_n\).
+
+For the first assertion one can use invariance under passage to a
+quotient by a nil ideal \cite[Lemma 4.4]{Sh}. Directly, put
+\(U=aJ_m\), \(V=(b-a)X\), and choose \(k\) with \((b-a)^k=0\).
+In \(\pow{(U+V)}{h}\) only terms with fewer than \(k\) copies
+of \(V\) survive. For \(h\ge k\) this gives
+\[
+ \mathrm R_A(\pow{(U+V)}{h})\le
+ \sum_{j=0}^{k-1}\binom hj
+   \mathrm R_A(\pow{U}{h-j})\,\mathrm R_A(V)^j.
+\]
+Taking roots gives \(\R_A(U+V)\le\R_A(U)\). Replacing \(U,V\)
+by \(U+V,-V\) gives equality. If \(a\) is nilpotent then some
+power of \(U\) vanishes. Otherwise, localize at \(a\) and take
+a residue field of the resulting nonzero ring. The image of \(a\)
+is nonzero there, so a flattening gives the lower bound \(n\).
+The upper bound follows from Lemma~\ref{lem:middle}.
+
+For the second assertion, localize at \(b-a\) and take a residue
+field \(K\). Use a bar for images in this field and choose an
+equilateral evaluation \(F\) over \(K\). Since
+\(\overline b-\overline a\ne0\), we have
+\[
+ \R_A(T_X)\ \ge\ F(\overline{T_X})
+         \ \ge\ F(X)-F(\overline a J_m)\ \ge\ F(X)-(2n-1).
+\]
+For \(X=B_n\) use Theorem~\ref{thm:planarcap}. For a random
+\(X\), the mean of \(F(\overline{T_X})\) has the same lower
+bound \(F(B_n)/(4\lceil\log(2n^2)\rceil)-(2n-1)\) as in
+Section~\ref{sec:random}. A change on one orbit still changes
+the value by at most six. The same concentration argument applies.
+\end{proof}
+
+\appendix
+\section{The finite price extension for one additional site}\label{sec:finite}
+
+For clarity we give the ordinary-field case of the supporting
+hyperplane argument of OpenAI \cite[Theorem 5.1]{MM}. Fix a
+spectral point \(F\) on at least two old sites. Add one site and,
+for every nonzero tensor \(U\) on the enlarged list, put
+\[
+   c(U)=\sup_{m,\xi}\frac1m\log F(U^m[\xi]),
+\]
+omitting zero contractions. We show that for a prescribed \(S\ne0\)
+some spectral point \(\widehat F\) on the enlarged list agrees
+with \(F\) on the old tensors and has \(\log\widehat F(S)=c(S)\).
+The opposite inequality for any extension follows by restriction.
+
+Take a finite list of nonzero tensors \(U_i\) including \(U_1=S\).
+For rational \(x_i\ge0\) define
+\[
+    b(x)=\frac1N c\left(\mathop{\boxtimes}_i
+             \pow{U_i}{Nx_i}\right),\qquad Nx_i\in\ZZ .
+\]
+An empty product is the unit. Any contraction can be repeated on
+independent blocks, so the supremum defining \(c\) is unchanged
+when \(m\) ranges only over multiples of a fixed positive integer.
+This proves homogeneity under powers and independence of \(N\).
+Taking contractions separately at a common power gives
+superadditivity of \(b\). Thus \(b\) is homogeneous and concave.
+
+If \(M_i\) is the number of nonzero entries of \(U_i\), increasing
+\(x_i\) by \(t\ge0\) increases \(b\) by an amount in
+\([0,t\log M_i]\). For the lower bound project every extra copy
+onto one nonzero entry. For the upper bound expand these copies
+in coordinates. In each term, fixing their new-site indices turns
+even a joint contraction into a contraction of the remaining
+copies. The other extra vectors have value one. Subadditivity of
+\(F\) now gives the bound. This proves continuity on the rational
+orthant and gives a continuous extension to the real orthant.
+
+At a strictly positive rational \(x\), take a supporting linear
+form with \(b(y)\le u\cdot y\) and \(b(x)=u\cdot x\). Such a form
+exists by concavity and homogeneity, and
+\(0\le u_i\le\log M_i\). We verify the spectral relations for
+\(2^{u_i}\) whenever all the tensors in a relation are on the list.
+
+\begin{itemize}
+\item If \(U_i\) restricts to \(U_j\), a small displacement from
+\(x\) in direction \(e_i-e_j\) weakly increases \(b\), so
+\(u_i\ge u_j\). If \(U_i=U_j\tet U_k\), displacement in either
+direction along \(e_i-e_j-e_k\) preserves \(b\), giving
+\(u_i=u_j+u_k\).
+\item For an old tensor with a trivial new leg the increment per
+copy is exactly \(\log F(U_i)\), since it factors through any
+contraction. For the diagonal of size \(r\) on all sites the
+increment is \(\log r\). Contracting the new leg by all ones
+attains this, and \(M_i=r\) gives the reverse bound. In each
+case displacements of both signs force the specified value of
+\(u_i\).
+\item Suppose \(U_i=U_j\oplus U_k\). In a product with
+multiplicities \(Nx\) expand the \(Nx_i\) factors of \(U_i\)
+by block choices. For any joint contraction, a word with \(a\)
+choices of \(U_j\) contributes a tensor with \(F\)-value at most
+\[
+  2^{N u\cdot x-Nx_i u_i+a u_j+(Nx_i-a)u_k}.
+\]
+Indeed the contraction restricts to a covector on that word,
+and the coordinate embeddings on the old legs preserve \(F\).
+Ordinary subadditivity and the binomial formula bound the
+contracted value by
+\(2^{N u\cdot x-Nx_i u_i}(2^{u_j}+2^{u_k})^{Nx_i}\).
+Taking logarithms per copy and the supremum through all admissible
+multiples of \(N\) gives \(b(x)=u\cdot x\) on the left. Hence
+\(2^{u_i}\le 2^{u_j}+2^{u_k}\).
+\end{itemize}
+
+Let the positive rational vectors \(x\) tend to \(e_1\). A limit
+point of their bounded supporting vectors satisfies the same
+relations and \(u_1=c(S)\). Every finite set of these closed
+conditions is therefore feasible. Compactness of the product of
+the intervals \([0,\log M_U]\) yields a simultaneous solution on
+all nonzero tensors. Set \(\widehat F(U)=2^{u_U}\) and
+\(\widehat F(0)=0\).
+
+Finally, \(\pow{(V\oplus W)}{h}\) restricts to a diagonal of
+size \(\binom ha\) times
+\(\pow V a\tet\pow W{h-a}\) for each \(0\le a\le h\). Keep
+the block words with \(a\) occurrences of \(V\) at every site
+and permute the factors within each word. Hence
+\[
+ \widehat F(V\oplus W)^h
+  \ge\max_a\binom ha\widehat F(V)^a\widehat F(W)^{h-a}
+  \ge\frac{(\widehat F(V)+\widehat F(W))^h}{h+1}.
+\]
+Taking roots gives the reverse direct-sum inequality. Zero
+summands can be projected away. This proves all the required
+spectral properties and the asserted attainment.
+
+\section*{Acknowledgment}
+I asked for a complete result on a problem with a documented
+history of work by several groups and for a comparison with the
+strongest available bounds. I also requested an independent check
+of the proof and its dependencies. Astra, an AI assistant from OpenAI,
+selected the extremal problem for tight tensors, developed the
+constrained contraction and parallel-plane arguments, and drafted
+the manuscript. A separate review by Astra checked the arguments
+and sources and led to the extension to arbitrary planar triples,
+the projection theorem for shared labels, the probability estimate
+and the ring case.
+
+\begin{thebibliography}{99}
+\setlength{\itemsep}{2bp}\setlength{\parsep}{0bp}\setlength{\parskip}{0bp}
+
+\bibitem{ACMV} J. Alman, A. Conner, M. Michałek and V. Vassilevska Williams,
+\emph{The sharp universal exponent for asymptotic tensor rank},
+\hexref{2612.05793v1}, 2026.
+
+\bibitem{AMV} J. Alman, M. Michałek and V. Vassilevska Williams,
+\emph{Upper and lower bounds for the universal asymptotic rank exponent},
+\hexref{2611.01211v1}, 2026.
+
+\bibitem{Beh} F. A. Behrend, On sets of integers which contain no three
+terms in arithmetical progression, \emph{Proc. Natl. Acad. Sci. USA}
+\textbf{32} (1946), 331--332.
+
+\bibitem{BH} M. R. Bridson and A. Haefliger,
+\emph{Metric Spaces of Non-Positive Curvature}, Grundlehren der
+mathematischen Wissenschaften 319, Springer, 1999.
+
+\bibitem{CVZ} M. Christandl, P. Vrana and J. Zuiddam,
+Asymptotic tensor rank of graph tensors: beyond matrix multiplication,
+\emph{Comput. Complexity} \textbf{28} (2019), 57--111.
+\href{https://ir.cwi.nl/pub/28609/28609.pdf}{Journal version}.
+
+\bibitem{CGLVW} A. Conner, F. Gesmundo, J. M. Landsberg, E. Ventura
+and Y. Wang, Towards a geometric approach to Strassen's asymptotic
+rank conjecture, \emph{Collect. Math.} \textbf{72} (2021), 63--86.
+\arxref{1811.05511}.
+
+\bibitem{KM} P. Kaski and M. Michałek, A universal sequence of
+tensors for the asymptotic rank conjecture, \emph{ITCS 2025},
+LIPIcs \textbf{325}, 64:1--64:24.
+\href{https://doi.org/10.4230/LIPIcs.ITCS.2025.64}{doi:10.4230/LIPIcs.ITCS.2025.64}.
+
+\bibitem{Geo} OpenAI,
+\href{https://raw.githubusercontent.com/openai/math/92b516ef8e2abf66c3db7aa31438d3010bc7956f/preprints/Euclidean-geometry-in-the-asymptotic-spectrum-of-tensors-November-24-2026/paper.pdf}{\emph{Euclidean geometry in the asymptotic spectrum of tensors}},
+preprint, 24 November 2026.
+
+\bibitem{MM} OpenAI,
+\href{https://raw.githubusercontent.com/openai/math/92b516ef8e2abf66c3db7aa31438d3010bc7956f/preprints/The-matrix-multiplication-exponent-is-nine-fourths-November-24-2026/paper.pdf}{\emph{The matrix multiplication exponent is nine fourths}},
+preprint, 24 November 2026.
+
+\bibitem{Sh} K. Sheshadri,
+\emph{Coefficient-space computation and arithmetic tensor complexity:
+deterministic algorithms, integral descent, and smoothability},
+preprint, 1 December 2026. \arxref{2612.00999v1}.
+
+\bibitem{Str91} V. Strassen, Degeneration and complexity of bilinear maps:
+some asymptotic spectra, \emph{J. Reine Angew. Math.}
+\textbf{413} (1991), 127--180.
+
+\bibitem{Str94} V. Strassen, Algebra and complexity,
+\emph{First European Congress of Mathematics}, Vol.~II,
+Paris, July 1992, Progress in Mathematics 120, Birkhäuser, 1994,
+429--446. \href{https://www.math.uni-konstanz.de/~strassen/paris.ps}{Author's manuscript},
+Conjecture 5.3, printed p.~13 (file p.~14).
+
+\bibitem{Weisz} B. Weisz,
+\emph{Lower bounds on the asymptotic rank of the tripartitioning tensors
+\(P_d\)}, version 1.0.1, 2026.
+\href{https://doi.org/10.5281/zenodo.24647527}{doi:10.5281/zenodo.24647527}.
+
+\bibitem{YG} R. Yan and T. Gan,
+\emph{A three-group formula for the universal asymptotic rank exponent of tensors},
+\hexref{2612.05934v1}, 2026.
+
+\bibitem{Zhou} H. Zhou,
+\emph{Asymptotic spectral geometry and the complexity of tensors},
+preprint, 7 December 2026. \arxref{2611.38525v3}.
+
+\end{thebibliography}
+\end{document}

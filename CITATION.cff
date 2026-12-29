@@ -1,0 +1,21 @@
+cff-version: 1.2.0
+message: "Please cite the preprint using the preferred citation."
+title: "The sharp asymptotic rank exponent of tight tensors"
+authors:
+  - family-names: Nie
+    given-names: Zirun
+    affiliation: "Qiuzhen College, Tsinghua University"
+version: "1.0"
+date-released: "2026-12-29"
+repository-code: "https://github.com/GhoulRabbit/tight-tensors-sharp-asymptotic-rank"
+url: "https://ghoulrabbit.github.io/tight-tensors-sharp-asymptotic-rank/"
+preferred-citation:
+  type: report
+  title: "The sharp asymptotic rank exponent of tight tensors"
+  authors:
+    - family-names: Nie
+      given-names: Zirun
+  year: 2026
+  month: 12
+  version: "1.0"
+  url: "https://github.com/GhoulRabbit/tight-tensors-sharp-asymptotic-rank/tree/v1.0"

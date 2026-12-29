@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The sharp asymptotic rank exponent of tight tensors · Zirun Nie</title>
+<meta name="description" content="The largest limiting asymptotic rank exponent for tight three-tensors is 2/√3 over every field. One explicit sequence of symmetric binary tensors attains the unrestricted exponent and has full asymptotic subrank.">
+<meta name="citation_title" content="The sharp asymptotic rank exponent of tight tensors">
+<meta name="citation_author" content="Nie, Zirun">
+<meta name="citation_publication_date" content="2026/12/29">
+<meta name="citation_pdf_url" content="https://ghoulrabbit.github.io/tight-tensors-sharp-asymptotic-rank/paper.pdf">
+<meta name="citation_technical_report_institution" content="Qiuzhen College, Tsinghua University">
+<link rel="canonical" href="https://ghoulrabbit.github.io/tight-tensors-sharp-asymptotic-rank/">
+<style>
+*{box-sizing:border-box}
+body{margin:0;color:#16232e;background:#fdfdfb;font:1.17rem/1.65 Georgia,'Times New Roman',serif}
+main{max-width:47rem;padding:clamp(2rem,6vw,5.6rem) 1.35rem 2.5rem;margin:auto}
+h1,h2{font-weight:500;line-height:1.11;letter-spacing:-.023em}
+h1{font-size:clamp(2.45rem,6vw,3.65rem);margin:.45em 0 .52em}
+h2{font-size:1.72rem;margin:1.65em 0 .45em}
+header p,nav,footer,.series{font:1rem/1.6 system-ui,sans-serif;color:#495866}
+.series{font-size:.78rem;text-transform:uppercase;font-weight:600;letter-spacing:.12em;color:#2e675a}
+p{margin:.85em 0}
+nav{display:flex;flex-wrap:wrap;column-gap:1.3rem;row-gap:.65rem;align-items:center;border-block:1px solid #bdcdc8;margin:1.7rem 0;padding:1rem 0}
+a{color:#09594f;text-decoration-thickness:1px;text-underline-offset:.23em}
+a:hover{color:#13222f}
+nav a:first-child{background:#115c52;color:white;text-decoration:none;padding:.52rem 1rem;border-radius:3px}
+nav a:first-child:hover{background:#183d39}
+a:focus-visible{outline:3px solid #ec9f2e;outline-offset:.25rem}
+[lang=zh]{font-family:'Songti SC','SimSun',serif;line-height:1.9}
+footer{margin-top:2.6rem;overflow-wrap:anywhere;border-top:1px solid #bdcdc8;padding-top:.65rem}
+
+li{margin:.4rem 0}li span{color:#526861;white-space:nowrap;font: .85rem system-ui}
+code{font-size:.9em}blockquote{margin:1rem 0;padding-left:1.2rem;border-left:2px solid #95b5ac}
+
+pre{background:#eff3f1;padding:1rem;white-space:pre-wrap;overflow-wrap:anywhere;font-size:.84rem}h1{overflow-wrap:anywhere}
+
+h1,h2,p,li{overflow-wrap:anywhere}ul{padding-left:1.2em}li{margin:.12em 0}.cite{padding:1.2em;background:#f1f5f3}a{overflow-wrap:anywhere}</style>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"ScholarlyArticle","headline":"The sharp asymptotic rank exponent of tight tensors","name":"The sharp asymptotic rank exponent of tight tensors","description":"The largest limiting asymptotic rank exponent for tight three-tensors is 2/√3 over every field. One explicit sequence of symmetric binary tensors attains the unrestricted exponent and has full asymptotic subrank.","author":{"@type":"Person","name":"Zirun Nie","affiliation":{"@type":"Organization","name":"Qiuzhen College, Tsinghua University"}},"inLanguage":"en","datePublished":"2026-12-29","dateModified":"2026-12-29","url":"https://ghoulrabbit.github.io/tight-tensors-sharp-asymptotic-rank/","version":"1.0","sameAs":"https://github.com/GhoulRabbit/tight-tensors-sharp-asymptotic-rank/tree/v1.0","encoding":{"@type":"MediaObject","encodingFormat":"application/pdf","contentUrl":"https://ghoulrabbit.github.io/tight-tensors-sharp-asymptotic-rank/paper.pdf"}}</script></head>
+<body><main><header><p class="series">Research preprint · Version 1.0</p>
+<h1>The sharp asymptotic rank exponent of tight tensors</h1><p>Zirun Nie · Qiuzhen College, Tsinghua University · Version 1.0, 29 December 2026</p></header>
+<nav><a href="paper.pdf">Read the PDF</a><a href="paper.tex">Source</a><a href="https://github.com/GhoulRabbit/tight-tensors-sharp-asymptotic-rank/tree/v1.0">Version 1.0</a><a href="https://github.com/GhoulRabbit/tight-tensors-sharp-asymptotic-rank">Repository</a></nav>
+<p>The largest limiting asymptotic rank exponent for tight three-tensors is 2/√3 over every field. One explicit sequence of symmetric binary tensors attains the unrestricted exponent and has full asymptotic subrank.</p>
+<h2>Problem and results</h2>
+<p>How large can the asymptotic rank of a concise tight three-tensor of side n be? Strassen’s Conjecture 5.3 at the First European Congress of Mathematics would imply a rank exponent of one over the complex numbers. The matrix multiplication tensor already gives 9/8.</p>
+<p>The sharp limiting exponent is ρ = 2/√3, the same as for unrestricted three-tensors. One sequence of symmetric binary tight tensors, independent of the field, has full asymptotic subrank n and asymptotic rank n^(ρ − o(1)). Each entry can be computed in time polynomial in log n.</p>
+<p>For any three sites in a spectral Euclidean plane with at least two distinct sites, the same sequence attains the unrestricted exponent of the corresponding normalized spectral evaluation. That exponent is the sum of distances to a geometric median divided by the half-perimeter.</p>
+<p>Theorem 8.2 computes the optimal planar exponent for arbitrary coefficients on supports defined by independent hyperedge labels. If κ denotes the normalized geometric median value above, the answer for matrix multiplication support is (1 + κ)/2, measured in the side length. The full asymptotic rank involves the entire spectrum.</p>
+<p>In odd dimension n = 2m + 1 the support i + j + k = 0, with indices from −m to m, has maximum size among tight supports. The all-ones tensor on this support has asymptotic rank between n and 2n − 1. In characteristic other than two, choosing independent fair signs for permutation orbits gives the sharp exponent with high probability.</p>
+<p>Over a nonzero commutative ring with identity, the two-coefficient problem has a dichotomy. A nilpotent coefficient difference makes every mask have the same asymptotic rank as the constant array on that support. Otherwise the explicit mask attains the sharp exponent.</p>
+<section lang="zh"><h2>紧张量的最优渐近秩指数</h2><p>边长为 n 的紧三阶张量，其渐近秩指数最高能达到多少？矩阵乘法张量已给出 9/8。本文证明，对每个域，最优极限指数恰为 2/√3。一个与域无关的显式对称零一张量序列同时达到该指数和满渐近子秩。对同一个最大紧支撑，特征异于二时，按坐标置换轨道独立选取正负号，以高概率实现相对全一系数的最大极限指数差。定理 8.2 还给出独立超边标号支撑上任意系数的最优平面谱指数。</p></section>
+<h2>Problem sources and related work</h2>
+<ul><li><a href="https://www.math.uni-konstanz.de/~strassen/paris.ps">V. Strassen, First European Congress of Mathematics, Conjecture 5.3, printed p. 13 (file p. 14)</a></li><li><a href="https://arxiv.org/abs/1811.05511">Conner, Gesmundo, Landsberg, Ventura and Wang, Conjecture 1.4 and Questions 1.5–1.6</a></li><li><a href="https://doi.org/10.4230/LIPIcs.ITCS.2025.64">Kaski and Michałek, ITCS 2025, Conjecture 1 and Theorems 4–5</a></li><li><a href="https://raw.githubusercontent.com/openai/math/92b516ef8e2abf66c3db7aa31438d3010bc7956f/preprints/The-matrix-multiplication-exponent-is-nine-fourths-November-24-2026/paper.pdf">OpenAI, The matrix multiplication exponent is nine fourths, Corollary 1.2</a></li><li><a href="https://raw.githubusercontent.com/openai/math/92b516ef8e2abf66c3db7aa31438d3010bc7956f/preprints/Euclidean-geometry-in-the-asymptotic-spectrum-of-tensors-November-24-2026/paper.pdf">OpenAI, Euclidean geometry in the asymptotic spectrum of tensors</a></li><li><a href="https://hexagonmath.org/2612.05793v1">Alman, Conner, Michałek and Vassilevska Williams, Theorem 1.1 and Corollary 8.1</a></li><li><a href="https://hexagonmath.org/2612.05934v1">Yan and Gan, Theorem 1.1 and Lemmas 4.2–4.3</a></li><li><a href="https://arxiv.org/abs/2611.38525v3">H. Zhou, Asymptotic spectral geometry and the complexity of tensors</a></li></ul>
+<h2>Verification</h2>
+<p>The paper contains the proofs over arbitrary fields and the extension to commutative rings. No Lean formalization is included.</p>
+<h2>Citation</h2>
+<p class="cite">Zirun Nie. The sharp asymptotic rank exponent of tight tensors. Preprint, version 1.0, 29 December 2026. https://github.com/GhoulRabbit/tight-tensors-sharp-asymptotic-rank/tree/v1.0</p>
+<p><a href="CITATION.cff">Citation file</a> · <a href="SHA256SUMS">File checksums</a></p>
+<footer><a href="https://github.com/GhoulRabbit/tight-tensors-sharp-asymptotic-rank/blob/v1.0/README.md">Repository overview</a></footer></main></body></html>
